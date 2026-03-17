@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Guía de edición · Campus UNaHur 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { font-family: 'Barlow', Arial, sans-serif; background: #F8F9FB; color: #1A1A1A; }
+
+nav {
+  background: #fff; border-bottom: 1px solid #E8E8E8;
+  padding: 0 48px; display: flex; align-items: stretch; height: 56px;
+  position: sticky; top: 0; z-index: 100;
+}
+.nav-logo {
+  display: flex; align-items: center;
+  font-size: 12px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase;
+  color: #1A1A1A; padding-right: 32px; border-right: 1px solid #E8E8E8; margin-right: 24px;
+}
+.nav-logo span { color: #00C8FF; }
+.nav-links { display: flex; align-items: stretch; }
+.nav-links a {
+  font-size: 12px; font-weight: 600; letter-spacing: 1px; color: #888;
+  text-decoration: none; display: flex; align-items: center; padding: 0 18px;
+  border-bottom: 2px solid transparent; transition: all 0.15s;
+}
+.nav-links a:hover { color: #1A1A1A; border-bottom-color: #00C8FF; }
+
+.hero { background: #0A1628; padding: 64px 48px 56px; position: relative; overflow: hidden; }
+.hero-deco { position: absolute; right: -40px; top: 50%; transform: translateY(-50%); width: 340px; height: 340px; border-radius: 50%; border: 1px solid rgba(0,200,255,0.07); }
+.hero-deco2 { width: 220px; height: 220px; right: 30px; border-color: rgba(0,200,255,0.05); }
+.hero-tag { font-size: 10px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; color: #00C8FF; margin-bottom: 16px; }
+.hero h1 { font-size: clamp(26px, 4vw, 44px); font-weight: 900; color: #fff; line-height: 1.1; letter-spacing: -1px; max-width: 580px; margin-bottom: 14px; }
+.hero p { font-size: 16px; font-weight: 300; color: rgba(255,255,255,0.5); max-width: 500px; line-height: 1.8; }
+
+.contenido { max-width: 860px; margin: 0 auto; padding: 0 24px 80px; }
+
+.seccion { padding-top: 56px; }
+.seccion-label { font-size: 9px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; color: #00C8FF; margin-bottom: 8px; }
+.seccion h2 { font-size: 24px; font-weight: 900; letter-spacing: -0.5px; margin-bottom: 8px; }
+.seccion .bajada { font-size: 15px; font-weight: 300; color: #666; line-height: 1.7; margin-bottom: 28px; max-width: 620px; }
+
+.paso { background: #fff; border: 1px solid #E8E8E8; margin-bottom: 10px; overflow: hidden; }
+.paso-header { display: flex; align-items: center; gap: 16px; padding: 18px 24px; border-bottom: 1px solid #F0F0F0; }
+.paso-num { width: 30px; height: 30px; border-radius: 50%; background: #0A1628; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; color: #00C8FF; flex-shrink: 0; }
+.paso-titulo { font-size: 15px; font-weight: 700; }
+.paso-body { padding: 18px 24px; }
+.paso-body p { font-size: 14px; font-weight: 400; line-height: 1.7; color: #444; margin-bottom: 10px; }
+.paso-body p:last-child { margin-bottom: 0; }
+.paso-body strong { color: #1A1A1A; font-weight: 700; }
+
+.tip { background: #F0FBFF; border-left: 3px solid #00C8FF; padding: 12px 16px; margin-top: 10px; font-size: 13px; color: #0A5A70; line-height: 1.6; }
+.tip strong { font-weight: 700; }
+.alerta { background: #FFF8E8; border-left: 3px solid #F5A623; padding: 12px 16px; margin-top: 10px; font-size: 13px; color: #7A5000; line-height: 1.6; }
+.alerta strong { font-weight: 700; }
+.ok { background: #F0FFF4; border-left: 3px solid #22C55E; padding: 12px 16px; margin-top: 10px; font-size: 13px; color: #166534; line-height: 1.6; }
+
+.modulo-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; margin-top: 8px; }
+.modulo-card { background: #fff; border: 1px solid #E8E8E8; padding: 18px 18px 14px; border-top: 3px solid #00C8FF; }
+.modulo-n { font-size: 9px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: #00C8FF; margin-bottom: 5px; }
+.modulo-card h4 { font-size: 14px; font-weight: 700; margin-bottom: 5px; }
+.modulo-card p { font-size: 12px; font-weight: 300; color: #888; line-height: 1.5; }
+.modulo-edita { margin-top: 10px; padding-top: 10px; border-top: 1px solid #F0F0F0; font-size: 11px; color: #555; line-height: 1.6; }
+.modulo-edita strong { font-weight: 700; color: #1A1A1A; }
+
+.tabla { width: 100%; border-collapse: collapse; margin-top: 16px; font-size: 13px; }
+.tabla th { background: #0A1628; color: rgba(255,255,255,0.7); padding: 10px 16px; text-align: left; font-size: 10px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; }
+.tabla td { padding: 12px 16px; border-bottom: 1px solid #F0F0F0; color: #444; vertical-align: top; line-height: 1.5; }
+.tabla tr:nth-child(even) td { background: #FAFAFA; }
+.tabla td:first-child { font-weight: 700; color: #1A1A1A; white-space: nowrap; }
+
+.sep { height: 1px; background: #E8E8E8; margin: 48px 0 0; }
+
+footer { background: #0A1628; padding: 40px 48px; text-align: center; }
+footer p { font-size: 12px; color: rgba(255,255,255,0.3); line-height: 1.8; }
+footer span { color: #00C8FF; font-weight: 700; }
+
+@media (max-width: 600px) {
+  nav { padding: 0 16px; }
+  .nav-links { display: none; }
+  .hero { padding: 48px 20px 40px; }
+  .contenido { padding: 0 16px 60px; }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">Campus <span>UNaHur</span> · 2026</div>
+  <div class="nav-links">
+    <a href="#empezar">Empezar</a>
+    <a href="#modulos">Módulos</a>
+    <a href="#tareas">Qué editar</a>
+    <a href="#faq">Ayuda</a>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="hero-deco"></div>
+  <div class="hero-deco hero-deco2"></div>
+  <div class="hero-tag">Guía para docentes · Campus UNaHur 2026</div>
+  <h1>Cómo editar tu aula de seminario</h1>
+  <p>Todo lo que necesitás saber para actualizar tu aula. Sin conocimientos técnicos. Todo desde el editor visual de Moodle, igual que editar un documento de texto.</p>
+</section>
+
+<div class="contenido">
+
+  <!-- EMPEZAR -->
+  <section class="seccion" id="empezar">
+    <div class="seccion-label">Primero lo primero</div>
+    <h2>Cómo activar la edición</h2>
+    <p class="bajada">Antes de poder cambiar cualquier cosa en tu aula, tenés que activar el modo edición.</p>
+
+    <div class="paso">
+      <div class="paso-header">
+        <div class="paso-num">1</div>
+        <div class="paso-titulo">Ingresá a tu aula y activá la edición</div>
+      </div>
+      <div class="paso-body">
+        <p>Entrá a tu aula en el campus. Arriba a la derecha vas a ver el botón <strong>"Activar edición"</strong>. Hacé clic ahí.</p>
+        <p>La página se recarga y aparecen íconos de lápiz y engranaje al lado de cada elemento del aula.</p>
+        <div class="tip"><strong>¿No ves el botón?</strong> Puede llamarse "Editar curso". Si no aparece ninguno de los dos, contactá al equipo técnico para que te den permisos de edición.</div>
+      </div>
+    </div>
+
+    <div class="paso">
+      <div class="paso-header">
+        <div class="paso-num">2</div>
+        <div class="paso-titulo">Hacé clic en los tres puntos ⋮ del bloque que querés editar</div>
+      </div>
+      <div class="paso-body">
+        <p>Con la edición activada, cada bloque o sección tiene un menú de <strong>tres puntos ⋮</strong> arriba a la derecha. Hacé clic ahí y aparece un menú con estas opciones:</p>
+        <p>→ <strong>Vista</strong> · → <strong>Editar ajustes</strong> · → Enlace permanente · → Borrar</p>
+        <p>Hacé clic en <strong>"Editar ajustes"</strong>.</p>
+      </div>
+    </div>
+
+    <div class="paso">
+      <div class="paso-header">
+        <div class="paso-num">3</div>
+        <div class="paso-titulo">Se abre "Editar ajustes de sección" — editá el texto directamente</div>
+      </div>
+      <div class="paso-body">
+        <p>Se abre la pantalla de <strong>Editar ajustes de sección</strong>. En el campo <strong>"Descripción"</strong> vas a ver tu contenido tal como se muestra en el aula — portada, presentación, módulos, etc.</p>
+        <p><strong>Hacé clic sobre el texto que querés cambiar y escribí directamente</strong>, igual que en un documento de Word.</p>
+        <div class="ok"><strong>Así de simple.</strong> El editor se llama TinyMCE y funciona igual que Word o Google Docs. No hace falta tocar código. El diseño se mantiene solo.</div>
+      </div>
+    </div>
+
+    <div class="paso">
+      <div class="paso-header">
+        <div class="paso-num">4</div>
+        <div class="paso-titulo">Guardá los cambios</div>
+      </div>
+      <div class="paso-body">
+        <p>Cuando termines, bajá hasta el final del formulario y hacé clic en <strong>"Guardar cambios"</strong>. Los cambios se aplican al instante.</p>
+        <div class="alerta"><strong>⚠️ No uses el botón de negrita (B) de la barra del editor</strong> para texto que ya tiene diseño aplicado — puede romper el formato. Si necesitás resaltar algo, escribilo normal y avisale al equipo técnico.</div>
+      </div>
+    </div>
+
+  </section>
+
+  <div class="sep"></div>
+
+  <!-- MÓDULOS -->
+  <section class="seccion" id="modulos">
+    <div class="seccion-label">Tu aula</div>
+    <h2>Los bloques de tu aula</h2>
+    <p class="bajada">Tu aula está compuesta por estos bloques. Cada uno se edita de forma independiente.</p>
+
+    <div class="modulo-grid">
+      <div class="modulo-card">
+        <div class="modulo-n">01</div>
+        <h4>Portada</h4>
+        <p>Banner principal con el nombre del seminario y los docentes.</p>
+        <div class="modulo-edita"><strong>Editás:</strong> nombre del seminario, nombre/s del docente/s</div>
+      </div>
+      <div class="modulo-card">
+        <div class="modulo-n">02</div>
+        <h4>Presentación</h4>
+        <p>Texto de bienvenida, descripción del seminario y link de Zoom.</p>
+        <div class="modulo-edita"><strong>Editás:</strong> texto libre, link de Zoom, firma</div>
+      </div>
+      <div class="modulo-card">
+        <div class="modulo-n">03</div>
+        <h4>Equipo Docente</h4>
+        <p>Tarjetas con foto, bio y CV de cada docente.</p>
+        <div class="modulo-edita"><strong>Editás:</strong> nombre, rol, bio, link al CV, foto</div>
+      </div>
+      <div class="modulo-card">
+        <div class="modulo-n">04</div>
+        <h4>Documentos</h4>
+        <p>Programa, cronograma y otros documentos del seminario.</p>
+        <div class="modulo-edita"><strong>Editás:</strong> links a cada documento</div>
+      </div>
+      <div class="modulo-card">
+        <div class="modulo-n">05</div>
+        <h4>Fechas Importantes</h4>
+        <p>Tabla con las fechas clave del seminario.</p>
+        <div class="modulo-edita"><strong>Editás:</strong> clic en la celda y escribís</div>
+      </div>
+      <div class="modulo-card">
+        <div class="modulo-n">06</div>
+        <h4>Foros</h4>
+        <p>Accesos directos a los foros del seminario.</p>
+        <div class="modulo-edita"><strong>Editás:</strong> links a los foros de Moodle</div>
+      </div>
+      <div class="modulo-card">
+        <div class="modulo-n">07</div>
+        <h4>Materiales</h4>
+        <p>Bibliografía y recursos del seminario.</p>
+        <div class="modulo-edita"><strong>Editás:</strong> nombre y link de cada material</div>
+      </div>
+      <div class="modulo-card">
+        <div class="modulo-n">08</div>
+        <h4>Clases</h4>
+        <p>Una tarjeta por cada clase con fecha, título y link.</p>
+        <div class="modulo-edita"><strong>Editás:</strong> número, fecha, título, link al aula</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="sep"></div>
+
+  <!-- QUÉ EDITAR -->
+  <section class="seccion" id="tareas">
+    <div class="seccion-label">Tarea por tarea</div>
+    <h2>Qué cambiar y cómo</h2>
+
+    <!-- TEXTO SIMPLE -->
+    <div class="paso" style="margin-top:24px;">
+      <div class="paso-header">
+        <div class="paso-num" style="background:#00C8FF;color:#0A1628;">✏</div>
+        <div class="paso-titulo">Cambiar cualquier texto</div>
+      </div>
+      <div class="paso-body">
+        <p>Abrí el recurso en edición → hacé clic sobre el texto que querés cambiar → escribí el nuevo texto → guardá.</p>
+        <p>Funciona para: nombre del seminario, nombre del docente, bio, texto de presentación, nombre de fechas, nombre de materiales.</p>
+        <div class="ok">Es exactamente igual que editar un documento de texto.</div>
+      </div>
+    </div>
+
+    <!-- LINKS -->
+    <div class="paso">
+      <div class="paso-header">
+        <div class="paso-num" style="background:#00C8FF;color:#0A1628;">🔗</div>
+        <div class="paso-titulo">Cambiar un link (Zoom, foro, documento)</div>
+      </div>
+      <div class="paso-body">
+        <p><strong>Paso 1:</strong> Seleccioná el texto del link o el botón que querés cambiar.</p>
+        <p><strong>Paso 2:</strong> En la barra del editor aparece el ícono de <strong>cadena 🔗</strong> (insertar/editar link). Hacé clic.</p>
+        <p><strong>Paso 3:</strong> Se abre un popup. Borrá la URL vieja y pegá la nueva.</p>
+        <p><strong>Paso 4:</strong> Hacé clic en "Aceptar" y guardá.</p>
+        <div class="tip"><strong>Para obtener el link de un foro:</strong> abrí el foro → copiá la URL del navegador → pegala en el paso 3.</div>
+        <div class="tip"><strong>Para obtener el link de un PDF subido a Moodle:</strong> abrí el archivo → copiá la URL del navegador. También podés usar un link de Google Drive con permisos de "cualquiera con el link puede ver".</div>
+      </div>
+    </div>
+
+    <!-- FOTO DOCENTE -->
+    <div class="paso">
+      <div class="paso-header">
+        <div class="paso-num" style="background:#00C8FF;color:#0A1628;">📷</div>
+        <div class="paso-titulo">Agregar tu foto al módulo de Equipo Docente</div>
+      </div>
+      <div class="paso-body">
+        <p><strong>Paso 1:</strong> Abrí el recurso en edición.</p>
+        <p><strong>Paso 2:</strong> Desde el editor visual, <strong>arrastrá tu foto</strong> desde la computadora directo al área de texto. Moodle la sube automáticamente.</p>
+        <p><strong>Paso 3:</strong> Hacé <strong>clic derecho</strong> sobre la imagen que apareció → <strong>"Copiar dirección de imagen"</strong>.</p>
+        <p><strong>Paso 4:</strong> Borrá esa imagen del editor (ya no la necesitás visible).</p>
+        <p><strong>Paso 5:</strong> Contactá al equipo técnico y pasales esa URL — ellos la insertan en el círculo del módulo de docente.</p>
+        <div class="tip"><strong>¿Por qué este paso necesita al equipo técnico?</strong> La foto va dentro de un círculo con estilo especial. El equipo técnico tarda menos de 2 minutos en insertarla correctamente.</div>
+      </div>
+    </div>
+
+    <!-- FECHAS -->
+    <div class="paso">
+      <div class="paso-header">
+        <div class="paso-num" style="background:#00C8FF;color:#0A1628;">📅</div>
+        <div class="paso-titulo">Editar la tabla de Fechas Importantes</div>
+      </div>
+      <div class="paso-body">
+        <p><strong>Para cambiar una fecha o un texto:</strong> hacé clic directo sobre la celda de la tabla y escribí.</p>
+        <p><strong>Para agregar una fila nueva:</strong> hacé clic derecho sobre cualquier fila de la tabla → <strong>"Insertar fila debajo"</strong>.</p>
+        <p><strong>Para borrar una fila:</strong> hacé clic derecho sobre la fila → <strong>"Eliminar fila"</strong>.</p>
+        <div class="ok">La tabla se edita igual que en Word o Excel — sin tocar nada de código.</div>
+      </div>
+    </div>
+
+    <!-- CLASES -->
+    <div class="paso">
+      <div class="paso-header">
+        <div class="paso-num" style="background:#00C8FF;color:#0A1628;">📚</div>
+        <div class="paso-titulo">Actualizar una tarjeta de clase</div>
+      </div>
+      <div class="paso-body">
+        <p>Cada clase tiene su propia tarjeta con número, fecha y título. Para editar:</p>
+        <p><strong>Número y fecha:</strong> hacé clic sobre el texto y cambialo directamente.</p>
+        <p><strong>Título de la clase:</strong> hacé clic y escribí.</p>
+        <p><strong>Link "Ingresar":</strong> seleccioná el botón → ícono de cadena 🔗 en la barra → pegá el link del aula de esa clase.</p>
+        <div class="tip"><strong>Para el link del aula:</strong> abrí la pestaña de la clase correspondiente (Unidad 1, 2, etc.) → copiá la URL completa del navegador.</div>
+      </div>
+    </div>
+
+  </section>
+
+  <div class="sep"></div>
+
+  <!-- TABLA RESUMEN -->
+  <section class="seccion">
+    <div class="seccion-label">Resumen</div>
+    <h2>Qué edita el docente y qué pide al equipo técnico</h2>
+
+    <table class="tabla">
+      <thead>
+        <tr>
+          <th>Tarea</th>
+          <th>¿Quién lo hace?</th>
+          <th>Cómo</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Cambiar texto (título, bio, presentación)</td>
+          <td>El docente</td>
+          <td>Clic sobre el texto → escribir</td>
+        </tr>
+        <tr>
+          <td>Cambiar link de Zoom</td>
+          <td>El docente</td>
+          <td>Seleccionar link → ícono cadena 🔗 → pegar URL nueva</td>
+        </tr>
+        <tr>
+          <td>Linkear un foro</td>
+          <td>El docente</td>
+          <td>Crear el foro → copiar URL → pegar con ícono 🔗</td>
+        </tr>
+        <tr>
+          <td>Linkear un PDF</td>
+          <td>El docente</td>
+          <td>Subir a Moodle o Drive → copiar URL → pegar con 🔗</td>
+        </tr>
+        <tr>
+          <td>Editar tabla de fechas</td>
+          <td>El docente</td>
+          <td>Clic en celda → escribir / clic derecho → insertar fila</td>
+        </tr>
+        <tr>
+          <td>Actualizar tarjeta de clase</td>
+          <td>El docente</td>
+          <td>Clic sobre texto → escribir / ícono 🔗 para el link</td>
+        </tr>
+        <tr>
+          <td>Insertar foto del docente</td>
+          <td>Docente + equipo técnico</td>
+          <td>Docente arrastra la foto → copia la URL → pasa al técnico</td>
+        </tr>
+        <tr>
+          <td>Agregar un nuevo módulo</td>
+          <td>Equipo técnico</td>
+          <td>Se pega el HTML del bloque correspondiente</td>
+        </tr>
+        <tr>
+          <td>Cambiar colores o diseño</td>
+          <td>Equipo técnico</td>
+          <td>Requiere edición del código</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <div class="sep"></div>
+
+  <!-- FAQ -->
+  <section class="seccion" id="faq">
+    <div class="seccion-label">Ayuda</div>
+    <h2>Problemas frecuentes</h2>
+
+    <div class="paso" style="margin-top:24px;">
+      <div class="paso-header">
+        <div class="paso-num">?</div>
+        <div class="paso-titulo">Guardé y el diseño desapareció</div>
+      </div>
+      <div class="paso-body">
+        <p>Esto puede pasar si el editor modificó algo del código sin querer. <strong>No intentes arreglarlo solo.</strong> Avisale al equipo técnico que perdiste el diseño de ese bloque — ellos lo restauran rápido.</p>
+        <div class="alerta"><strong>Para evitarlo:</strong> no uses la barra de formato del editor (negrita, cursiva, tamaño de fuente) sobre el contenido de los módulos. Solo editá el texto plano.</div>
+      </div>
+    </div>
+
+    <div class="paso">
+      <div class="paso-header">
+        <div class="paso-num">?</div>
+        <div class="paso-titulo">El link se pone azul y subrayado después de guardarlo</div>
+      </div>
+      <div class="paso-body">
+        <p>Moodle a veces aplica sus estilos por encima del diseño. Avisale al equipo técnico — es un ajuste rápido de código que vos no podés hacer desde el editor visual.</p>
+      </div>
+    </div>
+
+    <div class="paso">
+      <div class="paso-header">
+        <div class="paso-num">?</div>
+        <div class="paso-titulo">Quiero agregar una clase nueva pero no sé cómo duplicar la tarjeta</div>
+      </div>
+      <div class="paso-body">
+        <p>Las tarjetas de clase se duplican desde el código. <strong>Pedíselo al equipo técnico</strong> — ellos duplican la tarjeta y vos después editás el texto (número, fecha, título y link) directamente desde el editor visual.</p>
+      </div>
+    </div>
+
+    <div class="paso">
+      <div class="paso-header">
+        <div class="paso-num">?</div>
+        <div class="paso-titulo">Borré el texto del segundo docente pero el recuadro vacío sigue apareciendo</div>
+      </div>
+      <div class="paso-body">
+        <p>El texto se puede borrar desde el editor visual, pero el recuadro en sí es parte del código. Para eliminarlo completamente seguí estos pasos:</p>
+        <p><strong>Paso 1:</strong> Abrí la sección → tres puntos ⋮ → <strong>Editar ajustes</strong>.</p>
+        <p><strong>Paso 2:</strong> En el editor, buscá el botón <strong>&lt;/&gt;</strong> en la barra de herramientas (está al final, puede estar dentro del menú <strong>···</strong>) y hacé clic para ver el código HTML.</p>
+        <p><strong>Paso 3:</strong> Usá Ctrl+F (buscar) y escribí <strong>FIN DOCENTE 1</strong>. Todo lo que está después de ese comentario hasta <strong>FIN DOCENTE 2</strong> es el bloque sobrante.</p>
+        <p><strong>Paso 4:</strong> Seleccioná ese bloque completo y borralo.</p>
+        <p><strong>Paso 5:</strong> Volvé al editor visual haciendo clic en <strong>&lt;/&gt;</strong> de nuevo → guardá.</p>
+        <div class="alerta"><strong>¿Te da miedo tocar el código?</strong> Pedíselo al equipo técnico — lo resuelven en 2 minutos y no hay riesgo de romper nada más.</div>
+        <div class="tip"><strong>Lo mismo aplica al revés:</strong> si necesitás agregar un tercer docente, el equipo técnico duplica el bloque y vos después editás el texto directamente desde el editor visual.</div>
+      </div>
+    </div>
+
+    <div class="paso">
+      <div class="paso-header">
+        <div class="paso-num">?</div>
+        <div class="paso-titulo">No encuentro el lápiz de edición en algún bloque</div>
+      </div>
+      <div class="paso-body">
+        <p>Verificá que la edición esté activada (botón arriba a la derecha). Si la edición está activada y aun así no aparece el lápiz, probá hacer clic en el menú de tres puntos <strong>⋮</strong> que aparece al costado del bloque.</p>
+      </div>
+    </div>
+
+  </section>
+
+</div>
+
+<footer>
+  <p>Desarrollado por <span>Emiliano Esmoris</span> · Tecnoedu + CEPREEA · UNaHur 2026<br>
+  Consultas técnicas al equipo de soporte del campus.</p>
+</footer>
+
+</body>
+</html>
